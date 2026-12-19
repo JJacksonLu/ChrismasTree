@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MochiTree — Spatial Soft-Body Installation</title>
+  <title>圣诞树</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
@@ -2905,7 +2905,8 @@
           try {
             const now = ctx.currentTime;
             ambientMasterGain.gain.cancelScheduledValues(now);
-            ambientMasterGain.gain.setTargetAtTime(enabled ? 0.013 : 0.0001, now, enabled ? 0.65 : 0.18);
+            // Keep the ambient background pad silent while leaving interaction sound effects available.
+            ambientMasterGain.gain.setTargetAtTime(0.0001, now, 0.18);
           } catch (_) {}
         }
 
@@ -8695,7 +8696,8 @@
         // Q-Bouncy Camera Distance, Elevation & FOV Springs
         state.sitPovBlend = lerp(state.sitPovBlend, state.sitPovActive ? 1 : 0, dt * 4.5);
         const lens = CAMERA_LENSES[state.lensIdx] || CAMERA_LENSES[0];
-        const portraitBoost = camera.aspect < 0.85 ? 2.4 : 0.0;
+        // Pull the camera back on narrow screens so the full tree, including its crown, fits.
+        const portraitBoost = camera.aspect < 0.85 ? 5.8 : 0.0;
 
         [state.camDistCur, state.camDistVel] = stepSpring(state.camDistCur, state.camDistVel, lens.dist + portraitBoost, 68, 7.6, dt);
         [state.camYCur, state.camYVel]       = stepSpring(state.camYCur, state.camYVel, lens.camY + state.pitchOffset * 2.3, 62, 7.2, dt);
