@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Christmas treee</title>
+  <title>MochiTree — Spatial Soft-Body Installation</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
@@ -2413,42 +2413,6 @@
       }
     }
 
-    /* =========================================================================
-       GitHub Star Luxury Guidance (Top-Right Icon + Symmetrical Gallery Pill)
-       ========================================================================= */
-    a.glass-glyph-btn {
-      text-decoration: none;
-    }
-
-    .github-star-btn {
-      position: relative;
-    }
-
-    .github-star-btn .gh-star-spark {
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fff3d1 0%, #e6cfa3 60%, rgba(230, 207, 163, 0) 100%);
-      box-shadow: 0 0 8px rgba(230, 207, 163, 0.85);
-      animation: ghStarPulse 2.4s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    .github-star-btn.is-starred {
-      border-color: rgba(230, 207, 163, 0.46);
-      color: #f6e1b8;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.46), 0 0 18px rgba(230, 207, 163, 0.22);
-    }
-
-    .github-star-btn.is-starred .gh-star-spark {
-      animation: none;
-      opacity: 0.95;
-      transform: scale(1.1);
-    }
-
     /* Discreet Language Monogram Switchers (Card Stage + Top-Right Glass Cluster) */
     #cardLangToggle {
       position: fixed;
@@ -2501,126 +2465,17 @@
       transform: translateY(2px);
     }
 
-    /* 30-Second Feather-Light GitHub Star Whisper (Anchored Below Top-Right Star Icon) */
-    .github-star-btn.gh-nudge-active {
-      border-color: rgba(246, 224, 180, 0.68);
-      box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.46),
-        0 0 0 4px rgba(230, 207, 163, 0.14),
-        0 0 24px rgba(230, 207, 163, 0.34);
-    }
 
-    #githubGentleWhisper {
-      position: fixed;
-      top: 64px;
-      right: 24px;
-      z-index: 46;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 8px 6px 12px;
-      border-radius: 999px;
-      background: linear-gradient(155deg, rgba(18, 21, 24, 0.78) 0%, rgba(9, 12, 14, 0.88) 100%);
-      border: 1px solid rgba(230, 207, 163, 0.34);
-      box-shadow:
-        0 16px 38px rgba(0, 0, 0, 0.54),
-        0 0 22px rgba(230, 207, 163, 0.12),
-        inset 0 1px 0 rgba(255, 249, 236, 0.22);
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      opacity: 0;
-      visibility: hidden;
-      transform: translate3d(0, -8px, 0) scale(0.96);
-      pointer-events: none;
-      transition: opacity 0.68s cubic-bezier(0.19, 1, 0.22, 1), transform 0.72s cubic-bezier(0.19, 1, 0.22, 1), visibility 0.68s linear;
-    }
 
-    #githubGentleWhisper::before {
-      content: "";
-      position: absolute;
-      top: -5px;
-      right: var(--whisper-arrow-right, 22px);
-      width: 8px;
-      height: 8px;
-      background: rgba(18, 21, 24, 0.88);
-      border-top: 1px solid rgba(230, 207, 163, 0.34);
-      border-left: 1px solid rgba(230, 207, 163, 0.34);
-      transform: rotate(45deg);
-      pointer-events: none;
+    body.simple-sway-mode * { pointer-events: none !important; }
+    body.simple-sway-mode #canvasContainer,
+    body.simple-sway-mode #fogMirrorCanvas.active.interactive-sketch {
+      pointer-events: auto !important;
+      touch-action: none;
     }
-
-    #githubGentleWhisper.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translate3d(0, 0, 0) scale(1);
-      pointer-events: auto;
-    }
-
-    body.intro-ui-hidden #githubGentleWhisper,
-    body.intro-ui-revealing #githubGentleWhisper {
-      opacity: 0 !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-    }
-
-    #githubWhisperLink {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: #f6ecd8;
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.06em;
-      white-space: nowrap;
-    }
-
-    #githubWhisperLink .gh-whisper-star {
-      color: #ebd09e;
-      font-size: 11.5px;
-      transition: transform 0.38s var(--ease-spring);
-    }
-
-    #githubWhisperLink:hover .gh-whisper-star {
-      transform: scale(1.25) rotate(18deg);
-    }
-
-    #githubWhisperClose {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.06);
-      color: rgba(246, 236, 216, 0.52);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    #githubWhisperClose:hover {
-      background: rgba(255, 255, 255, 0.15);
-      color: #fff8eb;
-    }
-
-    #githubWhisperClose svg {
-      width: 9px;
-      height: 9px;
-      stroke: currentColor;
-      stroke-width: 2.1;
-      fill: none;
-    }
-
-    @keyframes ghStarPulse {
-      0%, 100% { opacity: 0.48; transform: scale(0.82); }
-      50%      { opacity: 1;    transform: scale(1.25); }
-    }
-
   </style>
 </head>
-<body class="intro-ui-hidden">
+<body class="simple-sway-mode">
   <div id="canvasContainer"></div>
   <div id="vignetteOverlay"></div>
   <div id="filmGrainOverlay" aria-hidden="true"></div>
@@ -2628,9 +2483,8 @@
   <canvas id="opticalCursorCanvas" aria-hidden="true"></canvas>
 
   <!-- Chapter I: Obsidian-Velvet Collector's Shadow-Box Greeting Card -->
-  <section id="introCardCurtain" aria-label="MochiTree Winter Greeting Card">
-    <button id="cardLangToggle" type="button" aria-label="Switch Language">EN</button>
-    <div id="introCardStage">
+  <section id="introCardCurtain" class="hidden" aria-label="MochiTree Winter Greeting Card">
+<div id="introCardStage">
       <div id="introCardBook">
         <div id="cardDoorLeft" class="card-velvet-door" aria-hidden="true"></div>
         <div id="cardDoorRight" class="card-velvet-door" aria-hidden="true"></div>
@@ -2640,18 +2494,17 @@
 
         <div id="cardFrontContent">
           <div class="card-foil-brand">
-            <span class="card-foil-title">圣诞树</span>
+            <span class="card-foil-title">MochiTree</span>
             <span class="card-foil-rule" aria-hidden="true"></span>
           </div>
 
+          <div id="cardCameoWindow" aria-label="Interactive Mochi Frog Cameo" data-tip="轻触麻薯青蛙切换釉色 · Tap Mochi">
+            <span id="cardGlazeWhisper">原味奶黄釉</span>
+            <canvas id="cardCameoFrogCanvas" width="450" height="460"></canvas>
+          </div>
+
           <div class="card-seal-cluster">
-            <button id="waxSealOpenBtn" type="button" aria-label="Unseal Winter Greeting Card" data-tip="启封冬日贺卡 · Unseal">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2.6l2.3 6.1 6.1 2.3-6.1 2.3-2.3 6.1-2.3-6.1-6.1-2.3 6.1-2.3L12 2.6z"/>
-                <circle cx="12" cy="11" r="1.35"/>
-              </svg>
-            </button>
-            <span class="card-seal-whisper i18n-crossfade" id="cardSealWhisper">轻 启</span>
+<span class="card-seal-whisper i18n-crossfade" id="cardSealWhisper">轻 启</span>
           </div>
         </div>
       </div>
@@ -2693,20 +2546,8 @@
   <canvas id="fogMirrorCanvas" aria-label="Interactive Frosted Fog Mirror"></canvas>
   <div id="fogWhisperHint" aria-hidden="true">指尖擦拭雾窗 · 可画 ♡ 或哈气重雾</div>
   <div id="fogMirrorHudPill" role="toolbar" aria-label="Fog Mirror Controls">
-    <button id="fogBreathBtn" class="fog-pill-icon-btn" type="button" aria-label="Breathe Fog">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M5 15.5c1.5-2.2 4.2-2.5 6.2-.8 2-1.8 5.2-1.4 6.8 1.1 1.6.4 2.5 1.8 2 3.2-.4 1.2-1.6 2-3 2H7.2c-1.8 0-3.2-1.3-3.2-2.9 0-1.1.4-2 1-2.6z"/>
-        <path d="M9 6.5c0 1.5 1.5 2.2 1.5 3.8"/>
-        <path d="M14 5.5c0 1.5 1.5 2.2 1.5 3.8"/>
-      </svg>
-    </button>
-    <input id="fogDensitySlider" type="range" min="0" max="100" value="92" aria-label="Fog Density" />
-    <button id="fogMeltEnterBtn" class="fog-pill-icon-btn" type="button" aria-label="Clear Fog Mirror">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/>
-      </svg>
-    </button>
-  </div>
+<input id="fogDensitySlider" type="range" min="0" max="100" value="92" aria-label="Fog Density" />
+</div>
 
   <!-- Hidden 1:1 Reference Mochi Frog 9-Angle Turntable & Dispenser Nozzle Assets -->
   <div id="mochiSpriteVault" hidden aria-hidden="true">
@@ -2727,7 +2568,7 @@
   <div id="appleHudTooltip" role="tooltip" aria-hidden="true"></div>
 
   <!-- Editorial Gallery Plaque & Live Tree Sway Telemetry -->
-  <div id="editorialPlaque" role="button" tabindex="0" data-tip="轻点触发Q弹音浪 · 移动或拖拽鼠标控制树木摆动" aria-label="MochiTree Exhibition Plaque">
+  <div id="editorialPlaque" data-tip="轻点触发Q弹音浪 · 移动或拖拽鼠标控制树木摆动" aria-label="MochiTree Exhibition Plaque">
     <div class="plaque-top-row">
       <span class="plaque-serif-title">MochiTree</span>
       <span class="plaque-edition-tag">Atelier IV</span>
@@ -2744,209 +2585,48 @@
 
   <!-- Left-Edge Haute-Couture Color Symphony Selector -->
   <aside id="couturePaletteDock" aria-label="Haute Color Palettes">
-    <button type="button" class="couture-orb-btn active" data-palette="0" data-tip="松烟香槟 · Pine Smoke & Champagne" aria-label="Imperial Emerald & Champagne" style="background: radial-gradient(circle at 32% 28%, #f7f2e8 0%, #e6cfa3 38%, #356e5e 74%, #102e26 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="1" data-tip="月白钛金 · Lunar Titanium & Pearl" aria-label="VisionOS Prismatic Aurora" style="background: radial-gradient(circle at 32% 28%, #faf8f5 0%, #e5d5bc 36%, #62738a 72%, #1b2330 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="2" data-tip="勃艮第鎏金 · Noir Bordeaux & Doré" aria-label="Cartier Rouge & Gold" style="background: radial-gradient(circle at 32% 28%, #f7efe6 0%, #e3c38d 36%, #8a2d42 74%, #291119 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="3" data-tip="侘寂茶珀 · Wabi-Sabi Matcha & Hinoki" aria-label="Sakura Rose & Diamond" style="background: radial-gradient(circle at 32% 28%, #f4efe4 0%, #dfc08b 36%, #5c6e4e 72%, #21291b 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="4" data-tip="极夜青瓷 · Midnight Celadon & Mist" aria-label="Nordic Glacier & Celadon" style="background: radial-gradient(circle at 32% 28%, #eef4f6 0%, #9ec7cf 38%, #366478 74%, #112736 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="5" data-tip="暮色玫瑰木 · Smoked Rosewood & Cashmere" aria-label="Kyoto Sunset & Kinpaku" style="background: radial-gradient(circle at 32% 28%, #f8f2ee 0%, #e8ccb5 38%, #855869 74%, #2b1c23 100%);"></button>
-    <span class="couture-dock-sep" aria-hidden="true"></span>
-    <button type="button" id="autoSymphonyBtn" data-tip="高定流光轮转 · Auto Color Symphony" aria-label="Auto Color Symphony" style="background: conic-gradient(from 45deg, #e6cfa3, #6e9c8d, #8395ab, #8a2d42, #c27f5e, #e6cfa3);">
-      <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/></svg>
-    </button>
-  </aside>
+
+
+
+
+
+<span class="couture-dock-sep" aria-hidden="true"></span>
+</aside>
 
   <!-- Top-Left Pure-Icon VisionOS Dynamic Island -->
   <header id="installationIsland" aria-label="Stage Controls">
-    <button type="button" id="islandOrbBtn" aria-label="Toggle Bar">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-        <path d="M12 3.2c-2.6 0-4.2 1.8-4.9 4.5-.7 2.6-2.6 4.1-2.6 7.1 0 3.4 2.8 5.8 7.5 5.8s7.5-2.4 7.5-5.8c0-3-1.9-4.5-2.6-7.1-.7-2.7-2.3-4.5-4.9-4.5z" fill="#1d1d1f" fill-opacity="0.14"/>
-        <circle cx="9.6" cy="8.4" r="1.7" fill="#65c47b"/>
-        <circle cx="14.4" cy="8.4" r="1.7" fill="#65c47b"/>
-        <circle cx="9.6" cy="8.4" r="0.85" fill="#0c0f10"/>
-        <circle cx="14.4" cy="8.4" r="0.85" fill="#0c0f10"/>
-        <path d="M10.2 11.2c1.1.45 2.5.45 3.6 0" stroke="#1d1d1f" stroke-width="1.35" stroke-linecap="round"/>
-      </svg>
-    </button>
-
-    <div class="island-collapsible-body" id="islandCollapsibleBody">
+<div class="island-collapsible-body" id="islandCollapsibleBody">
       <span class="nailong-count-pill" id="nailongCountBadge">
-        <span id="nailongCountNum">64</span>
+        <span id="nailongCountNum">108</span>
       </span>
 
       <div class="pose-seg-track" role="tablist" aria-label="Arrangement">
-        <button type="button" class="nailong-pose-btn active" data-pose="hang" aria-label="Organic Hang">
-          <svg viewBox="0 0 24 24"><path d="M12 3v5"/><circle cx="12" cy="14" r="5"/></svg>
-        </button>
-        <button type="button" class="nailong-pose-btn" data-pose="neat" aria-label="Symmetric Grid">
-          <svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
-        </button>
-        <button type="button" class="nailong-pose-btn" data-pose="stack" aria-label="Tower Stack">
-          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="5" ry="2.2"/><ellipse cx="12" cy="12" rx="6" ry="2.4"/><ellipse cx="12" cy="17" rx="7" ry="2.6"/></svg>
-        </button>
-      </div>
 
-      <button type="button" id="nailongWaveBtn" class="island-chip-btn" aria-label="Harmonic Wave">
-        <svg viewBox="0 0 24 24"><path d="M2 12c2.5-4.5 5-4.5 7.5 0s5 4.5 7.5 0 3.5-3.5 5-1"/></svg>
-      </button>
 
-      <button type="button" id="constellationHarpBtn" class="island-chip-btn" aria-label="Constellation Harp">
-        <svg viewBox="0 0 24 24">
-          <circle cx="5.5" cy="17.5" r="2"/>
-          <circle cx="12" cy="6" r="2.2"/>
-          <circle cx="18.5" cy="15.5" r="2"/>
-          <line x1="6.8" y1="15.8" x2="10.9" y2="7.8"/>
-          <line x1="13.2" y1="7.8" x2="17.3" y2="13.8"/>
-          <line x1="7.5" y1="17.2" x2="16.5" y2="15.8" stroke-dasharray="2 2"/>
-        </svg>
-      </button>
+</div>
 
-      <button type="button" id="partyGatherBtn" class="island-chip-btn" aria-label="Circle Gathering">
-        <svg viewBox="0 0 24 24"><path d="M12 3.5c2.6 3 3.9 5.4 3.9 7.7a3.9 3.9 0 1 1-7.8 0c0-2.3 1.3-4.7 3.9-7.7z"/><path d="M5 20h14"/></svg>
-      </button>
-    </div>
 
-    <button type="button" id="islandFoldBtn" aria-label="Collapse">
-      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-  </header>
+</div>
+</header>
 
   <!-- Top-Right Pure Icon Glass Cluster -->
   <div id="topRightIcons">
-    <button id="replayCardBtn" class="glass-glyph-btn" type="button" aria-label="Replay Greeting Card" data-tip="重温冬日贺卡 · Greeting Card (R)">
-      <svg viewBox="0 0 24 24">
-        <rect x="3.5" y="3" width="17" height="18" rx="2.5"/>
-        <line x1="12" y1="3" x2="12" y2="21"/>
-        <circle cx="12" cy="12" r="2.6"/>
-      </svg>
-    </button>
+<input id="photoFileInput" type="file" accept="image/*" multiple hidden />
 
-    <button id="fogMirrorToggleBtn" class="glass-glyph-btn" type="button" aria-label="Fog Mirror">
-      <svg viewBox="0 0 24 24">
-        <rect x="3" y="4" width="18" height="16" rx="3"/>
-        <path d="M12 15.6s-3.6-2.3-4.5-4.7a2.5 2.5 0 0 1 4.5-1.5 2.5 2.5 0 0 1 4.5 1.5c-.9 2.4-4.5 4.7-4.5 4.7z"/>
-      </svg>
-    </button>
-
-    <a id="githubStarBtn" class="glass-glyph-btn github-star-btn" href="https://github.com/xjsbx8/mochi-tree" target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub" data-tip="点亮 GitHub Star · xjsbx8/mochi-tree">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-      </svg>
-      <span class="gh-star-spark" aria-hidden="true"></span>
-    </a>
-
-    <button id="langToggleBtn" class="glass-glyph-btn" type="button" aria-label="Switch Language">
-      <span class="lang-glyph-text" id="langToggleGlyph">EN</span>
-    </button>
-
-    <button id="topAddCardBtn" class="glass-glyph-btn" type="button" aria-label="Compose Note">
-      <svg viewBox="0 0 24 24">
-        <rect x="2" y="4" width="20" height="16" rx="2.5"/>
-        <path d="M22 6.5l-10 7-10-7"/>
-      </svg>
-      <span class="badge-dot" id="cardCountBadge">4</span>
-    </button>
-
-    <button id="topReadCardsBtn" class="glass-glyph-btn" type="button" aria-label="Read Notes">
-      <svg viewBox="0 0 24 24">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-      </svg>
-    </button>
-
-    <button id="atelierToggle" class="glass-glyph-btn" type="button" aria-label="Rheology & Atmosphere">
-      <svg viewBox="0 0 24 24">
-        <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
-        <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
-        <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
-        <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
-      </svg>
-    </button>
-
-    <button id="breathToggle" class="glass-glyph-btn" type="button" aria-label="Breeze">
-      <svg viewBox="0 0 24 24">
-        <path d="M9.59 4.59A2 2 0 1 1 11 8H2"/>
-        <path d="M12.59 19.41A2 2 0 1 0 14 16H2"/>
-        <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H4"/>
-      </svg>
-    </button>
-
-    <button id="gestureToggle" class="glass-glyph-btn" type="button" aria-label="Hand Tracking">
-      <svg viewBox="0 0 24 24">
-        <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/>
-        <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v6"/>
-        <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/>
-        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
-      </svg>
-    </button>
-
-    <button id="photoUploadBtn" class="glass-glyph-btn" type="button" aria-label="Upload Artwork">
-      <svg viewBox="0 0 24 24">
-        <rect x="3" y="3" width="18" height="18" rx="3"/>
-        <circle cx="8.5" cy="8.5" r="1.5"/>
-        <polyline points="21 15 16 10 5 21"/>
-      </svg>
-    </button>
-    <input id="photoFileInput" type="file" accept="image/*" multiple hidden />
-
-    <button id="postcardBtn" class="glass-glyph-btn" type="button" aria-label="Capture Frame">
-      <svg viewBox="0 0 24 24">
-        <rect x="3" y="5" width="18" height="14" rx="3"/>
-        <circle cx="12" cy="12" r="3.2"/>
-      </svg>
-    </button>
-
-    <button id="soundToggle" class="glass-glyph-btn muted" type="button" aria-label="Audio">
-      <svg viewBox="0 0 24 24">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-        <path class="wave-arc" d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-        <path class="wave-arc" d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-        <line class="mute-slash" x1="16" y1="9" x2="22" y2="15"/>
-        <line class="mute-slash" x1="22" y1="9" x2="16" y2="15"/>
-      </svg>
-    </button>
-  </div>
-
-  <!-- 30s Active-Session Feather-Light GitHub Star Whisper (Auto-fades cleanly) -->
-  <div id="githubGentleWhisper" role="status" aria-live="polite">
-    <a id="githubWhisperLink" href="https://github.com/xjsbx8/mochi-tree" target="_blank" rel="noopener noreferrer">
-      <span class="gh-whisper-star" aria-hidden="true">✦</span>
-      <span id="githubWhisperText">喜欢这棵松塔？点亮 GitHub Star</span>
-    </a>
-    <button id="githubWhisperClose" type="button" aria-label="Close">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <line x1="6" y1="6" x2="18" y2="18"/>
-        <line x1="18" y1="6" x2="6" y2="18"/>
-      </svg>
-    </button>
-  </div>
-
-  <!-- Right-Side Wordless Sculptural Pull-Lever Dispenser -->
+</div>
+<!-- Right-Side Wordless Sculptural Pull-Lever Dispenser -->
   <aside id="dispenserDock" aria-label="Soft-Serve Dispenser">
     <div class="dispenser-housing">
       <div id="leverTrack">
         <div id="leverFill"></div>
-        <div id="leverKnob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Extrude Lever">
+        <div id="leverKnob" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Extrude Lever">
           <span class="knob-grip-line"></span>
           <span class="knob-grip-line"></span>
         </div>
       </div>
     </div>
 
-    <button id="btnInstantDispense" class="dispenser-action-btn" type="button" aria-label="Dispense One">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 5v14"/>
-        <path d="M18 13l-6 6-6-6"/>
-      </svg>
-    </button>
-
-    <button id="superBurstBtn" class="dispenser-action-btn" type="button" aria-label="Dispense Cascade">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z"/>
-        <path d="M18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z"/>
-      </svg>
-    </button>
-  </aside>
+</aside>
 
   <!-- Wordless Atelier Popover: Rheology Curve + Sliders + Aurora + Weather -->
   <aside id="atelierDrawer" aria-label="Studio Controls">
@@ -2978,37 +2658,22 @@
     </div>
 
     <div class="aurora-swatch-row">
-      <button type="button" class="aurora-swatch-btn active" data-aurora="0" data-tip="松烟香槟" aria-label="Imperial Emerald" style="background: linear-gradient(135deg, #102e26, #6e9c8d, #e6cfa3);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="1" data-tip="月白钛金" aria-label="Vision Prismatic" style="background: linear-gradient(135deg, #1b2330, #8395ab, #e5d5bc);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="2" data-tip="勃艮第鎏金" aria-label="Cartier Rouge" style="background: linear-gradient(135deg, #291119, #8a2d42, #e3c38d);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="3" data-tip="侘寂茶珀" aria-label="Sakura Rose" style="background: linear-gradient(135deg, #21291b, #657856, #dfc08b);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="4" data-tip="极夜青瓷" aria-label="Nordic Celadon" style="background: linear-gradient(135deg, #112736, #497c8f, #e3d5ba);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="5" data-tip="暮色玫瑰木" aria-label="Kyoto Kinpaku" style="background: linear-gradient(135deg, #2b1c23, #8f586b, #e8ccb5);"></button>
-    </div>
+
+
+
+
+
+</div>
 
     <div class="weather-pill-grid">
-      <button type="button" class="weather-btn active" data-weather="0" aria-label="Snow">
-        <svg viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
-      </button>
-      <button type="button" class="weather-btn" data-weather="1" aria-label="Amber Motes">
-        <svg viewBox="0 0 24 24"><path d="M12 3.5c-3.5 4-5.2 7.2-5.2 10a5.2 5.2 0 0 0 10.4 0c0-2.8-1.7-6-5.2-10z"/></svg>
-      </button>
-      <button type="button" class="weather-btn" data-weather="2" aria-label="Fireflies">
-        <svg viewBox="0 0 24 24"><polygon points="12 3 14.2 9.8 21 12 14.2 14.2 12 21 9.8 14.2 3 12 9.8 9.8 12 3"/></svg>
-      </button>
-      <button type="button" class="weather-btn" data-weather="3" aria-label="Flurry">
-        <svg viewBox="0 0 24 24"><path d="M4 8h12a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M5 16h9"/></svg>
-      </button>
-    </div>
+
+
+
+</div>
 
     <div class="drawer-toggle-row">
-      <button type="button" id="snowGlobeBtn" class="drawer-pill-toggle" aria-label="Crystal Dome">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="11" r="7.5"/><path d="M6.5 19.5h11"/></svg>
-      </button>
-      <button type="button" id="autoConcertBtn" class="drawer-pill-toggle" aria-label="Music Box">
-        <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-      </button>
-    </div>
+
+</div>
   </aside>
 
   <video id="webcamVideo" playsinline muted hidden></video>
@@ -3018,7 +2683,7 @@
 
   <!-- Wordless Apple Slide-to-Gather Capsule -->
   <div id="hearthPartyHud">
-    <div id="slideToGatherTrack" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Slide to Gather">
+    <div id="slideToGatherTrack" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Slide to Gather">
       <div id="slideToGatherFill"></div>
       <div id="slideToGatherThumb">
         <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
@@ -3035,83 +2700,44 @@
 
     <div id="hearthActiveBar">
       <span id="hearthSeatCountText">12/12</span>
-      <button type="button" id="cheersToastBtn" class="hearth-pill-btn" aria-label="Toast">
-        <svg viewBox="0 0 24 24"><path d="M8 21h8"/><path d="M12 15v6"/><path d="M6 3h12l-1.5 7.5a4.5 4.5 0 0 1-9 0L6 3z"/></svg>
-      </button>
-      <button type="button" id="sitPovBtn" class="hearth-pill-btn" aria-label="First-Person View">
-        <svg viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-      </button>
-      <button type="button" id="returnTreeBtn" class="hearth-pill-btn" aria-label="Return to Tree">
-        <svg viewBox="0 0 24 24"><polygon points="12 3 5 14 9 14 6 20 18 20 15 14 19 14 12 3"/></svg>
-      </button>
-    </div>
+
+
+</div>
   </div>
 
   <!-- Bottom Floating Pure-Icon Spatial Dock -->
   <nav id="spatialControlDock" aria-label="Spatial Modes & Character Controls">
     <div class="dock-group" role="tablist" aria-label="Modes">
-      <button type="button" class="spatial-mode-btn active" data-mode="tree" aria-label="Tree">
-        <svg viewBox="0 0 24 24"><polygon points="12 2.5 5.5 12.5 9.2 12.5 6 19.5 18 19.5 14.8 12.5 18.5 12.5 12 2.5"/><line x1="12" y1="19.5" x2="12" y2="22"/></svg>
-      </button>
-      <button type="button" class="spatial-mode-btn" data-mode="heart" aria-label="Heart">
-        <svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.4-8.8-9.2A5.1 5.1 0 0 1 12 6a5.1 5.1 0 0 1 8.8 5.3c-1.8 4.8-8.8 9.2-8.8 9.2z"/></svg>
-      </button>
-      <button type="button" class="spatial-mode-btn" data-mode="scatter" aria-label="Mirror Lake">
-        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="8.5" ry="3.8"/><ellipse cx="12" cy="14" rx="4" ry="1.6"/><circle cx="12" cy="7.5" r="1.5"/></svg>
-      </button>
-      <button type="button" class="spatial-mode-btn" data-mode="nebula" aria-label="Constellation">
-        <svg viewBox="0 0 24 24"><path d="M12 3l2.1 6.4L20.5 11.5l-6.4 2.1L12 20l-2.1-6.4L3.5 11.5l6.4-2.1L12 3z"/></svg>
-      </button>
-      <button type="button" class="spatial-mode-btn" data-mode="vortex" aria-label="Orbit">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-24 12 12)"/></svg>
-      </button>
-    </div>
+
+
+
+
+</div>
 
     <span class="dock-divider"></span>
 
     <!-- Webpage 1 Exact Wordless Mood Glyphs -->
     <div class="dock-group" role="group" aria-label="Mood">
-      <button type="button" class="mood-btn active" data-mood="smirk" aria-label="Signature Gaze">
-        <svg viewBox="0 0 24 24">
-          <circle cx="9" cy="10" r="1.25" fill="currentColor" stroke="none"/>
-          <circle cx="15" cy="10" r="1.25" fill="currentColor" stroke="none"/>
-          <path d="M8.5 15c2.2 1 4.8.8 7-.4"/>
-        </svg>
-      </button>
-      <button type="button" class="mood-btn" data-mood="happy" aria-label="Joyful Gaze">
-        <svg viewBox="0 0 24 24">
-          <circle cx="9" cy="9.5" r="1.25" fill="currentColor" stroke="none"/>
-          <circle cx="15" cy="9.5" r="1.25" fill="currentColor" stroke="none"/>
-          <path d="M8.5 13.8c1.2 2.4 5.8 2.4 7 0z"/>
-        </svg>
-      </button>
-      <button type="button" class="mood-btn" data-mood="zen" aria-label="Serene Gaze">
-        <svg viewBox="0 0 24 24">
-          <path d="M7.5 10.5c1 .8 2.2.8 3.2 0"/>
-          <path d="M13.3 10.5c1 .8 2.2.8 3.2 0"/>
-          <path d="M9.5 15c1.6.7 3.4.7 5 0"/>
-        </svg>
-      </button>
-    </div>
+
+
+</div>
 
     <span class="dock-divider"></span>
 
     <!-- Webpage 1 Exact Mochi Glaze Pebbles -->
     <div class="dock-group" role="group" aria-label="Glaze">
-      <button type="button" class="glaze-pebble selected" data-glaze="classic" aria-label="Original Mochi" style="background: linear-gradient(135deg, #fff07c, #ec9e38);"></button>
-      <button type="button" class="glaze-pebble" data-glaze="matcha" aria-label="Celadon Glaze" style="background: linear-gradient(135deg, #8ee098, #4d8f59);"></button>
-      <button type="button" class="glaze-pebble" data-glaze="cocoa" aria-label="Amber Glaze" style="background: linear-gradient(135deg, #d99b66, #7a4928);"></button>
-      <button type="button" class="glaze-pebble" data-glaze="berry" aria-label="Velvet Glaze" style="background: linear-gradient(135deg, #f5a6b8, #b04b63);"></button>
-    </div>
+
+
+
+</div>
 
     <span class="dock-divider cam-lens-group"></span>
 
     <!-- Webpage 1 Optical Framing Dots -->
     <div class="dock-group cam-lens-group" role="group" aria-label="Framing">
-      <button type="button" class="cam-lens-btn active" data-lens="0" aria-label="Standard"></button>
-      <button type="button" class="cam-lens-btn" data-lens="1" aria-label="Low Angle"></button>
-      <button type="button" class="cam-lens-btn" data-lens="2" aria-label="Macro"></button>
-    </div>
+
+
+</div>
   </nav>
 
   <!-- Minimalist Stationery Composer Modal -->
@@ -3120,28 +2746,19 @@
       <div class="wax-seal-medallion" id="composerSealPreview">✦</div>
       <div class="paper-swatch-row">
         <div class="paper-dots">
-          <button type="button" class="paper-dot active" data-paper-pick="custard" aria-label="Custard" style="background: #faecb8;"></button>
-          <button type="button" class="paper-dot" data-paper-pick="blush" aria-label="Blush" style="background: #f7d6e2;"></button>
-          <button type="button" class="paper-dot" data-paper-pick="mint" aria-label="Mint" style="background: #d4f0df;"></button>
-          <button type="button" class="paper-dot" data-paper-pick="velvet" aria-label="Night" style="background: #221e33;"></button>
-        </div>
-        <button type="button" id="cardInspireBtn" class="icon-circle-btn" aria-label="Inspire">
-          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
-        </button>
-      </div>
+
+
+
+</div>
+</div>
 
       <input id="cardToInput" class="card-input-line" type="text" maxlength="28" placeholder="♡" aria-label="Recipient" />
       <textarea id="cardBodyInput" class="card-textarea" maxlength="160" placeholder="✦" aria-label="Message"></textarea>
       <input id="cardFromInput" class="card-input-line" style="text-align: right;" type="text" maxlength="24" placeholder="—" aria-label="Sender" />
 
       <div class="card-footer-actions">
-        <button type="button" id="cardStudioCloseBtn" class="icon-circle-btn" aria-label="Close">
-          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-        <button type="submit" class="icon-circle-btn primary" aria-label="Hang Note">
-          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-        </button>
-      </div>
+
+</div>
     </form>
   </div>
 
@@ -3155,22 +2772,11 @@
 
       <div class="card-footer-actions" style="border-top: 1px solid var(--card-foil); padding-top: 12px;">
         <div style="display: flex; align-items: center; gap: 6px;">
-          <button type="button" id="viewerPrevBtn" class="icon-circle-btn" aria-label="Previous">
-            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <span id="viewerIndexText" style="font-size: 11px; font-variant-numeric: tabular-nums;">1/4</span>
-          <button type="button" id="viewerNextBtn" class="icon-circle-btn" aria-label="Next">
-            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
+<span id="viewerIndexText" style="font-size: 11px; font-variant-numeric: tabular-nums;">1/4</span>
+</div>
         <div style="display: flex; align-items: center; gap: 6px;">
-          <button type="button" id="viewerShareBtn" class="icon-circle-btn" aria-label="Share Link">
-            <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          </button>
-          <button type="button" id="viewerCloseBtn" class="icon-circle-btn primary" aria-label="Close">
-            <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
+
+</div>
       </div>
     </div>
   </div>
@@ -3180,19 +2786,34 @@
     <div class="postcard-dialog">
       <img id="postcardPreviewImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
       <div style="display: flex; gap: 12px; justify-content: center;">
-        <button type="button" id="postcardDownloadBtn" class="icon-circle-btn primary" aria-label="Download PNG">
-          <svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.5 11.5L12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
-        </button>
-        <button type="button" id="postcardCloseBtn" class="icon-circle-btn" style="color: #1d1d1f; border-color: rgba(29,29,31,0.18);" aria-label="Close">
-          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
+
+</div>
     </div>
   </div>
 
   <script>
     (() => {
       'use strict';
+      // Keep removed control references safe without restoring any buttons to the UI.
+      const removedControlIds = [
+        'soundToggle', 'cardCountBadge', 'constellationHarpBtn', 'partyGatherBtn', 'sitPovBtn',
+        'islandOrbBtn', 'islandFoldBtn', 'nailongWaveBtn', 'btnInstantDispense', 'superBurstBtn',
+        'cheersToastBtn', 'returnTreeBtn', 'atelierToggle', 'autoSymphonyBtn', 'snowGlobeBtn',
+        'autoConcertBtn', 'breathToggle', 'photoUploadBtn', 'topAddCardBtn', 'cardStudioCloseBtn',
+        'cardInspireBtn', 'topReadCardsBtn', 'viewerPrevBtn', 'viewerNextBtn', 'viewerCloseBtn',
+        'viewerShareBtn', 'postcardBtn', 'postcardDownloadBtn', 'postcardCloseBtn', 'gestureToggle',
+        'replayCardBtn', 'cardLangToggle', 'langToggleBtn', 'langToggleGlyph', 'fogBreathBtn',
+        'fogMeltEnterBtn', 'fogMirrorToggleBtn'
+      ];
+      removedControlIds.forEach((id) => {
+        if (document.getElementById(id)) return;
+        const placeholder = document.createElement('div');
+        placeholder.id = id;
+        placeholder.hidden = true;
+        placeholder.setAttribute('aria-hidden', 'true');
+        placeholder.dataset.removedControlPlaceholder = 'true';
+        document.body.appendChild(placeholder);
+      });
 
       // =========================================================================
       // 1. Math & Wordless Ambient Pulse Feedback
@@ -5122,19 +4743,19 @@
       }
 
       // =========================================================================
-      // 7. Populate the Tree with 64 Starter 1:1 Mochi Frogs + Overhead sp-hood Nozzle!
+      // 7. Populate the Tree with 108 Starter 1:1 Mochi Frogs + Overhead sp-hood Nozzle!
       // =========================================================================
       const mochiItems = [];
       const mochiHitMeshes = [];
 
       const MOCHI_TIERS = [
-        { hNorm: 0.080, count: 15, scale: 1.24 },
-        { hNorm: 0.205, count: 13, scale: 1.18 },
-        { hNorm: 0.335, count: 11, scale: 1.12 },
-        { hNorm: 0.465, count: 9,  scale: 1.06 },
-        { hNorm: 0.595, count: 7,  scale: 1.00 },
-        { hNorm: 0.720, count: 5,  scale: 0.94 },
-        { hNorm: 0.835, count: 4,  scale: 0.88 }
+        { hNorm: 0.080, count: 26, scale: 1.24 },
+        { hNorm: 0.205, count: 22, scale: 1.18 },
+        { hNorm: 0.335, count: 19, scale: 1.12 },
+        { hNorm: 0.465, count: 15, scale: 1.06 },
+        { hNorm: 0.595, count: 12, scale: 1.00 },
+        { hNorm: 0.720, count: 8,  scale: 0.94 },
+        { hNorm: 0.835, count: 6,  scale: 0.88 }
       ];
 
       function computeModeSlots(idx, totalEst, hangSlot) {
@@ -5921,7 +5542,7 @@
       wakeUI();
 
       const islandEl = document.getElementById('installationIsland');
-      document.getElementById('islandOrbBtn').addEventListener('click', (e) => {
+      document.getElementById('islandOrbBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         wakeUI();
         SoundEngine.unlockAndEnable();
@@ -5929,7 +5550,7 @@
         islandEl.classList.toggle('collapsed');
       });
 
-      document.getElementById('islandFoldBtn').addEventListener('click', (e) => {
+      document.getElementById('islandFoldBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         wakeUI();
         SoundEngine.playFoley('click');
@@ -5958,13 +5579,13 @@
         });
       }
 
-      document.getElementById('nailongWaveBtn').addEventListener('click', (e) => {
+      document.getElementById('nailongWaveBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         wakeUI();
         triggerMochiDominoWave();
       });
 
-      document.getElementById('partyGatherBtn').addEventListener('click', (e) => {
+      document.getElementById('partyGatherBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         wakeUI();
         setGatherParty(!state.gatherActive);
@@ -6118,12 +5739,12 @@
         requestAnimationFrame(anim);
       }
 
-      document.getElementById('btnInstantDispense').addEventListener('click', (e) => {
+      document.getElementById('btnInstantDispense')?.addEventListener('click', (e) => {
         e.stopPropagation();
         runAnimatedLeverDispense();
       });
 
-      document.getElementById('superBurstBtn').addEventListener('click', (e) => {
+      document.getElementById('superBurstBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         wakeUI();
         triggerSuperMochiBurst();
@@ -6168,7 +5789,7 @@
         }
       });
 
-      document.getElementById('cheersToastBtn').addEventListener('click', (e) => {
+      document.getElementById('cheersToastBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         wakeUI();
         SoundEngine.unlockAndEnable();
@@ -6187,7 +5808,7 @@
         syncNavigationUI();
       });
 
-      document.getElementById('sitPovBtn').addEventListener('click', (e) => {
+      document.getElementById('sitPovBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         wakeUI();
         SoundEngine.unlockAndEnable();
@@ -6199,7 +5820,7 @@
         syncNavigationUI();
       });
 
-      document.getElementById('returnTreeBtn').addEventListener('click', (e) => {
+      document.getElementById('returnTreeBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         wakeUI();
         setGatherParty(false);
@@ -6238,7 +5859,7 @@
         atelierToggle.classList.toggle('active', open);
       });
 
-      document.getElementById('bouncinessSlider').addEventListener('input', (e) => {
+      document.getElementById('bouncinessSlider')?.addEventListener('input', (e) => {
         state.bounciness = clamp(parseInt(e.target.value, 10) / 100, 0.15, 1.0);
         updateRheologyWaveSVG();
         mochiItems.forEach((m, i) => {
@@ -6246,7 +5867,7 @@
         });
       });
 
-      document.getElementById('wiggleSlider').addEventListener('input', (e) => {
+      document.getElementById('wiggleSlider')?.addEventListener('input', (e) => {
         state.wiggleTempo = clamp(parseInt(e.target.value, 10) / 100, 0.10, 1.0);
         updateRheologyWaveSVG();
       });
@@ -6431,7 +6052,6 @@
           'Fog Mirror': '冬日哈气雾窗手绘 · Fog Mirror (F)',
           'Breathe Fog': '对着玻璃哈气重雾 · Breathe Mist (B)',
           'Clear Fog Mirror': '拂去雾气步入松塔 · Melt Mist',
-          'Star on GitHub': '点亮 GitHub Star · xjsbx8/mochi-tree',
           'Switch Language': '切换语言 · Switch to English (L)',
           'Compose Note': '书写火漆信 · Note',
           'Read Notes': '展读心愿笺 · Read',
@@ -6506,7 +6126,6 @@
           'Fog Mirror': 'Winter Fog Mirror Sketch (F)',
           'Breathe Fog': 'Breathe Fresh Mist onto Glass (B)',
           'Clear Fog Mirror': 'Melt Mist & Enter Sanctuary',
-          'Star on GitHub': 'Star on GitHub · xjsbx8/mochi-tree',
           'Switch Language': '切换为中文 · Switch Language (L)',
           'Compose Note': 'Compose Wax-Sealed Note',
           'Read Notes': 'Read Hanging Notes',
@@ -6655,7 +6274,7 @@
         pulseAura();
       });
 
-      document.getElementById('soundToggle').addEventListener('click', (e) => {
+      document.getElementById('soundToggle')?.addEventListener('click', (e) => {
         e.stopPropagation();
         wakeUI();
         SoundEngine.toggle();
@@ -6728,7 +6347,7 @@
 
       // Photo Upload
       const photoInput = document.getElementById('photoFileInput');
-      document.getElementById('photoUploadBtn').addEventListener('click', (e) => {
+      document.getElementById('photoUploadBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         wakeUI();
         SoundEngine.unlockAndEnable();
@@ -6778,7 +6397,7 @@
       let draftPaper = 'custard';
       let inspireIdx = 0;
 
-      document.getElementById('topAddCardBtn').addEventListener('click', (e) => {
+      document.getElementById('topAddCardBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         wakeUI();
         SoundEngine.unlockAndEnable();
@@ -6787,7 +6406,7 @@
         setTimeout(() => cardBodyInput.focus(), 70);
       });
 
-      document.getElementById('cardStudioCloseBtn').addEventListener('click', (e) => {
+      document.getElementById('cardStudioCloseBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         cardStudioModal.classList.remove('open');
       });
@@ -6805,7 +6424,7 @@
         });
       });
 
-      document.getElementById('cardInspireBtn').addEventListener('click', (e) => {
+      document.getElementById('cardInspireBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         const tpl = CARD_TEMPLATES[inspireIdx % CARD_TEMPLATES.length];
         inspireIdx += 1;
@@ -6852,21 +6471,21 @@
         SoundEngine.playFoley('celesta', 0.65);
       }
 
-      document.getElementById('topReadCardsBtn').addEventListener('click', (e) => {
+      document.getElementById('topReadCardsBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         wakeUI();
         SoundEngine.unlockAndEnable();
         openCardViewer(greetingCards3D.length - 1);
       });
 
-      document.getElementById('viewerPrevBtn').addEventListener('click', () => openCardViewer(state.activeReadingCardIdx - 1));
-      document.getElementById('viewerNextBtn').addEventListener('click', () => openCardViewer(state.activeReadingCardIdx + 1));
-      document.getElementById('viewerCloseBtn').addEventListener('click', () => cardViewerModal.classList.remove('open'));
+      document.getElementById('viewerPrevBtn')?.addEventListener('click', () => openCardViewer(state.activeReadingCardIdx - 1));
+      document.getElementById('viewerNextBtn')?.addEventListener('click', () => openCardViewer(state.activeReadingCardIdx + 1));
+      document.getElementById('viewerCloseBtn')?.addEventListener('click', () => cardViewerModal.classList.remove('open'));
       cardViewerModal.addEventListener('click', (e) => {
         if (e.target === cardViewerModal) cardViewerModal.classList.remove('open');
       });
 
-      document.getElementById('viewerShareBtn').addEventListener('click', async () => {
+      document.getElementById('viewerShareBtn')?.addEventListener('click', async () => {
         const entry = greetingCards3D[state.activeReadingCardIdx];
         if (!entry) return;
         const encoded = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(entry.data)))));
@@ -6906,7 +6525,7 @@
       const postcardImg = document.getElementById('postcardPreviewImg');
       let latestPosterDataUrl = '';
 
-      document.getElementById('postcardBtn').addEventListener('click', (e) => {
+      document.getElementById('postcardBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         wakeUI();
         SoundEngine.unlockAndEnable();
@@ -6975,7 +6594,7 @@
         }
       });
 
-      document.getElementById('postcardDownloadBtn').addEventListener('click', () => {
+      document.getElementById('postcardDownloadBtn')?.addEventListener('click', () => {
         if (!latestPosterDataUrl) return;
         const a = document.createElement('a');
         a.href = latestPosterDataUrl;
@@ -6986,7 +6605,7 @@
         pulseAura();
       });
 
-      document.getElementById('postcardCloseBtn').addEventListener('click', () => {
+      document.getElementById('postcardCloseBtn')?.addEventListener('click', () => {
         postcardModal.classList.remove('open');
       });
 
@@ -7082,8 +6701,6 @@
       let lastHoveredMochi = null;
       let pointerHoverDirty = false;
       let isShiftWeaving = false;
-      window.addEventListener('keydown', (e) => { if (e.key === 'Shift') isShiftWeaving = true; });
-      window.addEventListener('keyup', (e) => { if (e.key === 'Shift') isShiftWeaving = false; });
       let hoverFrameSkip = 0;
       const _dragLocalScratch = new THREE.Vector3();
 
@@ -7118,260 +6735,30 @@
         }
       }
 
+      let swayDragActive = false;
+      let swayLastX = 0;
       container.addEventListener('pointerdown', (e) => {
-        wakeUI();
-        SoundEngine.unlockAndEnable();
-        atelierDrawer.classList.remove('open');
-        atelierToggle.classList.remove('active');
-
-        updateNDC(e.clientX, e.clientY);
-        state.lastDragX = e.clientX;
-        state.lastDragY = e.clientY;
-        state.movedDist = 0;
-
-        raycaster.setFromCamera(pointerNDC, camera);
-
-        const hits = raycaster.intersectObjects(mochiHitMeshes, false);
-        if (hits.length > 0 && !state.sitPovActive) {
-          const picked = hits[0].object.userData.mochiItem;
-          if (picked) {
-            state.draggedMochi = picked;
-            picked.isDragged = true;
-            const wp = new THREE.Vector3();
-            picked.anchor.getWorldPosition(wp);
-            const camDir = new THREE.Vector3();
-            camera.getWorldDirection(camDir);
-            dragPlane.setFromNormalAndCoplanarPoint(camDir.negate(), wp);
-            picked.dragLocalTarget.copy(picked.curPos);
-            picked.squishVel -= 3.6;
-            SoundEngine.playFoley('extrude');
-            container.classList.add('dragging');
-            document.body.classList.add('is-dragging-3d');
-            return;
-          }
-        }
-
-        // Check if grabbing the Tree Canopy directly to pull-bend & slingshot-sway!
-        if (state.spatialMode === 'tree' && !state.sitPovActive) {
-          const canopyHits = raycaster.intersectObject(treeCanopyHitMesh, false);
-          if (canopyHits.length > 0) {
-            state.isBendingTree = true;
-            state.dragBendOffset = state.treeBendX;
-          }
-        }
-
+        swayDragActive = true;
+        swayLastX = e.clientX;
         state.isDraggingScene = true;
-        container.classList.add('dragging');
-        document.body.classList.add('is-dragging-3d');
+        try { container.setPointerCapture(e.pointerId); } catch (_) {}
       });
-
-      window.addEventListener('pointermove', (e) => {
-        updateNDC(e.clientX, e.clientY);
-        const lastPt = cursorTrail.length > 0 ? cursorTrail[cursorTrail.length - 1] : null;
-        if (!lastPt || Math.hypot(e.clientX - lastPt.x, e.clientY - lastPt.y) >= 4) {
-          cursorTrail.push({ x: e.clientX, y: e.clientY, age: 0 });
-          if (cursorTrail.length > 20) cursorTrail.shift();
-        }
-
-        if (state.draggedMochi) {
-          const dx = e.clientX - state.lastDragX;
-          const dy = e.clientY - state.lastDragY;
-          state.movedDist += Math.hypot(dx, dy);
-          state.lastDragX = e.clientX;
-          state.lastDragY = e.clientY;
-          return;
-        }
-
-        if (state.isDraggingScene) {
-          const dx = e.clientX - state.lastDragX;
-          const dy = e.clientY - state.lastDragY;
-          state.movedDist += Math.hypot(dx, dy);
-          state.lastDragX = e.clientX;
-          state.lastDragY = e.clientY;
-
-          if (state.sitPovActive) {
-            state.sitLookYaw = clamp(state.sitLookYaw - dx * 0.0045, -1.35, 1.35);
-            state.sitLookPitch = clamp(state.sitLookPitch - dy * 0.0038, -0.15, 0.88);
-          } else if (state.isBendingTree) {
-            const rawPull = state.dragBendOffset + (dx / Math.max(320, window.innerWidth)) * 5.2 * state.swayFlexibility;
-            state.dragBendOffset = Math.tanh(rawPull / 1.85) * 1.85;
-            state.yawTarget += dx * 0.0022;
-            state.yawVel = dx * 0.0009;
-            state.targetPitchOffset = clamp(state.targetPitchOffset + dy * 0.0036, -0.48, 0.68);
-          } else {
-            state.yawTarget += dx * 0.0072;
-            state.yawVel = clamp(dx * 0.0028, -0.09, 0.09);
-            state.targetPitchOffset = clamp(state.targetPitchOffset + dy * 0.0045, -0.52, 0.72);
-            state.treeBendVelX = clamp(state.treeBendVelX + dx * 0.045 * state.swayFlexibility, -8.5, 8.5);
-            state.treeWhipVelX = clamp(state.treeWhipVelX + dx * 0.068 * state.swayFlexibility, -11.5, 11.5);
-          }
-          return;
-        }
-
-        pointerHoverDirty = true;
-      }, { passive: true });
-
-      window.addEventListener('pointerup', (e) => {
-        container.classList.remove('dragging');
-        document.body.classList.remove('is-dragging-3d');
-
-        if (state.draggedMochi) {
-          const m = state.draggedMochi;
-          m.isDragged = false;
-          state.draggedMochi = null;
-          tetherLine.visible = false;
-
-          if (state.movedDist < 7) {
-            pokeMochi(m);
-          } else {
-            // Slingshot Launch Physics! Stretch vector launches Mochi across canopy for Pinball Chain Reactions!
-            if (!m.slingVel) m.slingVel = new THREE.Vector3();
-            const stretchVec = m.hangSlot.clone().sub(m.curPos);
-            const pullDist = stretchVec.length();
-            if (pullDist > 0.42) {
-              m.slingVel.copy(stretchVec).multiplyScalar(clamp(5.8 + pullDist * 1.9, 6.0, 14.5));
-              m.slingTimer = 0.78;
-              m.lastBumpedSet = new Set([m.index]);
-              m.spinTarget += Math.PI * 2 * (pullDist > 1.2 ? 2 : 1);
-              SoundEngine.playFoley('pinch');
-              SoundEngine.playFoley('bounce', clamp(pullDist * 0.35, 0.2, 0.95));
-              triggerIceRipple(m.curPos.x * 0.4, m.curPos.z * 0.4);
-            } else {
-              m.squishVel -= 5.2 * (0.6 + state.bounciness * 0.75);
-              m.velZ += 3.6;
-              SoundEngine.playFoley('bounce', m.hNorm);
-            }
-          }
-          return;
-        }
-
-        if (state.isBendingTree) {
-          const releaseSnap = Math.abs(state.dragBendOffset);
-          state.isBendingTree = false;
-          if (releaseSnap > 0.22 && state.movedDist >= 6) {
-            state.treeWhipVelX -= state.dragBendOffset * 4.2;
-            SoundEngine.playFoley('bounce', clamp(releaseSnap * 0.5, 0.2, 0.9));
-            triggerIceRipple(state.dragBendOffset * 0.6, 0);
-          }
-          state.dragBendOffset = 0;
-        }
-
-        if (state.isDraggingScene) {
-          state.isDraggingScene = false;
-          if (!state.sitPovActive && Math.abs(state.yawVel) > 0.004) {
-            state.yawTarget += state.yawVel * 9.5;
-          }
-
-          if (state.movedDist < 6) {
-            updateNDC(e.clientX, e.clientY);
-            raycaster.setFromCamera(pointerNDC, camera);
-
-            if (raycaster.intersectObject(starHitMesh, false).length > 0) {
-              triggerMochiDominoWave();
-              const wp = new THREE.Vector3();
-              starGroup.getWorldPosition(wp);
-              spawnStardustBurst(wp, 34, false);
-              spawnShootingMeteor(true);
-              return;
-            }
-
-            const cardHits = raycaster.intersectObjects(greetingCardHits, false);
-            if (cardHits.length > 0) {
-              openCardViewer(cardHits[0].object.userData.greetingCardIdx);
-              return;
-            }
-
-            if (state.gatherActive) {
-              const cupHits = raycaster.intersectObjects(partyCupHits, false);
-              if (cupHits.length > 0) {
-                const sIdx = cupHits[0].object.userData.partySeatIdx;
-                const seat = partySeats[sIdx];
-                if (seat) {
-                  seat.occupied = !seat.occupied;
-                  if (mochiItems[sIdx]) {
-                    mochiItems[sIdx].hopVel = 2.8;
-                    mochiItems[sIdx].squishVel = -3.8;
-                  }
-                  SoundEngine.playFoley('celesta', sIdx / 12);
-                  syncNavigationUI();
-                }
-                return;
-              }
-            }
-
-            const pHits = raycaster.intersectObjects(photoHitMeshes, false);
-            if (pHits.length > 0) {
-              const pc = pHits[0].object.userData.photoCard;
-              state.focusedPhotoCard = state.focusedPhotoCard === pc ? null : pc;
-              SoundEngine.playFoley('celesta', 0.5);
-              return;
-            }
-            if (state.focusedPhotoCard) {
-              state.focusedPhotoCard = null;
-              return;
-            }
-
-            const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-            const lakePt = new THREE.Vector3();
-            if (raycaster.ray.intersectPlane(groundPlane, lakePt) && lakePt.length() < 16) {
-              triggerIceRipple(lakePt.x, lakePt.z);
-              SoundEngine.playFoley('celesta', 0.3);
-            } else if (raycaster.ray.direction.y > 0.04) {
-              spawnShootingMeteor(true, raycaster.ray.direction);
-            }
-          }
-        }
+      container.addEventListener('pointermove', (e) => {
+        if (!swayDragActive) return;
+        const dx = e.clientX - swayLastX;
+        swayLastX = e.clientX;
+        state.yawTarget += dx * 0.0072;
+        state.yawVel = clamp(dx * 0.0028, -0.09, 0.09);
+        state.treeBendVelX = clamp(state.treeBendVelX + dx * 0.045 * state.swayFlexibility, -8.5, 8.5);
+        state.treeWhipVelX = clamp(state.treeWhipVelX + dx * 0.068 * state.swayFlexibility, -11.5, 11.5);
       });
-
-      container.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        wakeUI();
-        const delta = clamp(e.deltaY, -120, 120);
-        CAMERA_LENSES[state.lensIdx].dist = clamp(CAMERA_LENSES[state.lensIdx].dist + delta * 0.0055, 5.0, 16.5);
-        state.camDistVel += delta * 0.018;
-        state.fovSpringVel += delta * 0.045;
-        state.treeWhipVelX += (Math.random() - 0.5) * 0.8;
-        for (let i = 0; i < mochiItems.length; i += 4) {
-          mochiItems[i].squishVel -= Math.min(1.6, Math.abs(delta) * 0.014);
-        }
-      }, { passive: false });
-
-      window.addEventListener('keydown', (e) => {
-        const tag = (e.target && e.target.tagName) || '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-        if (introCeremony.phase === 'card') {
-          if (e.code === 'Space' || e.code === 'Enter') {
-            e.preventDefault();
-            openIntroGreetingCard();
-          }
-          return;
-        }
-        if (introCeremony.phase === 'blessing') {
-          if (e.key && e.key.toLowerCase() === 'b') {
-            e.preventDefault();
-            triggerFogBreathCloud(false);
-          } else if (e.code === 'Space' || e.code === 'Enter' || e.code === 'Escape') {
-            e.preventDefault();
-            enterFullMochiTreeStage();
-          }
-          return;
-        }
-        if (e.code === 'Space') {
-          e.preventDefault();
-          runAnimatedLeverDispense();
-        } else if (e.key === '1') setSpatialMode('tree');
-        else if (e.key === '2') setSpatialMode('heart');
-        else if (e.key === '3') setSpatialMode('scatter');
-        else if (e.key === '4') setSpatialMode('nebula');
-        else if (e.key === '5') setSpatialMode('vortex');
-        else if (e.key.toLowerCase() === 'w') triggerMochiDominoWave();
-        else if (e.key.toLowerCase() === 'r' && !e.metaKey && !e.ctrlKey) replayIntroGreetingCard();
-        else if (e.key.toLowerCase() === 'l' && !e.metaKey && !e.ctrlKey) toggleAppLanguage();
-        else if (e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey) spawnShootingMeteor(true);
-        else if (e.key.toLowerCase() === 'h' && !e.metaKey && !e.ctrlKey) toggleConstellationHarp();
-        else if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey) toggleStandaloneFogMirror();
-        else if (e.key.toLowerCase() === 'b' && !e.metaKey && !e.ctrlKey && fogMirrorState.active) triggerFogBreathCloud(false);
-      });
+      const endSwayDrag = (e) => {
+        swayDragActive = false;
+        state.isDraggingScene = false;
+        try { container.releasePointerCapture(e.pointerId); } catch (_) {}
+      };
+      container.addEventListener('pointerup', endSwayDrag);
+      container.addEventListener('pointercancel', endSwayDrag);
 
       // =========================================================================
       // 12. Responsive Resize & 60fps Master Render Loop
@@ -7655,7 +7042,7 @@
       }
 
       const introCeremony = {
-        phase: 'card', // 'card' | 'blessing' | 'tree'
+        phase: 'tree', // Start directly on the fog-covered tree scene
         cardHoverX: 0,
         cardHoverY: 0,
         cardRotX: 0,
@@ -7704,7 +7091,6 @@
       const cardLangToggleEl    = document.getElementById('cardLangToggle');
       const langToggleBtnEl     = document.getElementById('langToggleBtn');
       const langToggleGlyphEl   = document.getElementById('langToggleGlyph');
-      const githubWhisperTextEl = document.getElementById('githubWhisperText');
 
       function syncBlessingCopyToGlaze() {
         const langPack = GLAZE_BLESSINGS_I18N[currentLang] || GLAZE_BLESSINGS_I18N.zh;
@@ -7726,11 +7112,7 @@
           if (langToggleGlyphEl) langToggleGlyphEl.textContent = nextBadge;
           if (cardLangToggleEl) cardLangToggleEl.textContent = nextCardLabel;
           if (cardSealWhisperEl) cardSealWhisperEl.textContent = currentLang === 'en' ? 'UNSEAL' : '轻 启';
-          if (githubWhisperTextEl) {
-            githubWhisperTextEl.textContent = currentLang === 'en'
-              ? 'Enjoying MochiTree? Star on GitHub'
-              : '喜欢这棵松塔？点亮 GitHub Star';
-          }
+
           const fogHintEl = document.getElementById('fogWhisperHint');
           if (fogHintEl) {
             fogHintEl.textContent = currentLang === 'en'
@@ -7942,21 +7324,25 @@
       }
 
       const fogMirrorState = {
-        active: false,
-        standalone: false,
-        masterOpacity: 0,
-        targetOpacity: 0,
-        density: 0.90,
+        active: true,
+        standalone: true,
+        masterOpacity: 1,
+        targetOpacity: 1,
+        density: 1,
         ceremonyAge: 0,
+        autoDisperseAtCoverage: 0.25,
+        coverageCheckTick: 0,
         isWiping: false,
         userStrokes: [],        // Array of { widthH, points: [[nx, ny], ...] }
         activeStroke: null,
         hoverTrail: [],         // Subtle warm cursor melt points during auto-ceremony
         nibMotes: [],           // Delicate champagne starlight motes trailing the automatic wipe nib
         lastSoundMs: 0,
-        blurTick: 0,
+        blurTick: 1,
         hintTimer: null
       };
+
+      if (fogMirrorCanvas) fogMirrorCanvas.classList.add('active', 'interactive-sketch');
 
       function resizeFogMirrorCanvas() {
         if (!fogMirrorCanvas) return;
@@ -8151,7 +7537,6 @@
           fogMirrorState.isWiping = true;
           const stroke = { widthH: 0.088, points: [[nx, ny]] };
           fogMirrorState.userStrokes.push(stroke);
-          if (fogMirrorState.userStrokes.length > 28) fogMirrorState.userStrokes.shift();
           fogMirrorState.activeStroke = stroke;
           if (fogWhisperHintEl) fogWhisperHintEl.classList.remove('visible');
           SoundEngine.playFoley('wipe', 1 - ny);
@@ -8163,6 +7548,11 @@
           const ny = clamp(e.clientY / Math.max(1, window.innerHeight), 0, 1);
           const pts = fogMirrorState.activeStroke.points;
           const prev = pts[pts.length - 1];
+          const dx = (nx - prev[0]) * window.innerWidth;
+          state.yawTarget += dx * 0.0072;
+          state.yawVel = clamp(dx * 0.0028, -0.09, 0.09);
+          state.treeBendVelX = clamp(state.treeBendVelX + dx * 0.045 * state.swayFlexibility, -8.5, 8.5);
+          state.treeWhipVelX = clamp(state.treeWhipVelX + dx * 0.068 * state.swayFlexibility, -11.5, 11.5);
           if (Math.hypot(nx - prev[0], ny - prev[1]) < 0.006) return;
           pts.push([nx, ny]);
 
@@ -8270,6 +7660,25 @@
           for (let si = 0; si < fogMirrorState.userStrokes.length; si++) {
             const st = fogMirrorState.userStrokes[si];
             eraseContinuousRibbonOnMask(st.points, st.widthH * FOG_MASK_H);
+          }
+        }
+
+        // In locked startup mode, preserve the fog until the user has wiped half of it.
+        if (fogMirrorState.standalone && !fogMirrorState.isWiping) {
+          fogMirrorState.coverageCheckTick++;
+          if (fogMirrorState.coverageCheckTick % 8 === 0) {
+            const maskPixels = fogMaskCtx.getImageData(0, 0, FOG_MASK_W, FOG_MASK_H).data;
+            let clearedAlpha = 0;
+            let sampledPixels = 0;
+            for (let y = 0; y < FOG_MASK_H; y += 4) {
+              for (let x = 0; x < FOG_MASK_W; x += 4) {
+                clearedAlpha += 255 - maskPixels[(y * FOG_MASK_W + x) * 4 + 3];
+                sampledPixels++;
+              }
+            }
+            if (clearedAlpha / (sampledPixels * 255) >= fogMirrorState.autoDisperseAtCoverage) {
+              meltAndCloseFogMirror();
+            }
           }
         }
 
@@ -8434,6 +7843,16 @@
           e.stopPropagation();
           openIntroGreetingCard();
         });
+      } else {
+        // With the button removed, the existing “轻启” label starts the intro.
+        const cardSealWhisperEl = document.getElementById('cardSealWhisper');
+        if (cardSealWhisperEl) {
+          cardSealWhisperEl.style.cursor = 'pointer';
+          cardSealWhisperEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openIntroGreetingCard();
+          });
+        }
       }
 
       function revealMochiChromeUI() {
@@ -8543,99 +7962,6 @@
           replayIntroGreetingCard();
         });
       }
-
-      // Top-Right GitHub Star Icon + 30-Second Active Exploration Gentle Whisper
-      const GH_STAR_STORAGE_KEY = 'mochitree_gh_star_done_v1';
-      const githubStarBtnEl     = document.getElementById('githubStarBtn');
-      const githubWhisperEl     = document.getElementById('githubGentleWhisper');
-      const githubWhisperLinkEl = document.getElementById('githubWhisperLink');
-      const githubWhisperCloseEl = document.getElementById('githubWhisperClose');
-
-      const ghNudgeState = {
-        activeSeconds: 0,
-        thresholdSeconds: 30.0,
-        shownThisSession: false,
-        donePermanently: false,
-        autoHideTimer: null
-      };
-
-      try {
-        if (localStorage.getItem(GH_STAR_STORAGE_KEY) === '1') {
-          ghNudgeState.donePermanently = true;
-          if (githubStarBtnEl) githubStarBtnEl.classList.add('is-starred');
-        }
-      } catch (_) {}
-
-      function positionGithubWhisper() {
-        if (!githubWhisperEl || !githubStarBtnEl) return;
-        const btnRect = githubStarBtnEl.getBoundingClientRect();
-        if (btnRect.width === 0) return;
-        const rightPx = clamp(window.innerWidth - btnRect.right - 10, 10, window.innerWidth - 220);
-        const topPx = btnRect.bottom + 11;
-        const arrowRight = clamp((window.innerWidth - rightPx) - (btnRect.left + btnRect.width * 0.5) - 4, 14, 180);
-        githubWhisperEl.style.top = `${Math.round(topPx)}px`;
-        githubWhisperEl.style.right = `${Math.round(rightPx)}px`;
-        githubWhisperEl.style.setProperty('--whisper-arrow-right', `${Math.round(arrowRight)}px`);
-      }
-
-      function dismissGithubWhisper(markPermanent = false) {
-        if (ghNudgeState.autoHideTimer) clearTimeout(ghNudgeState.autoHideTimer);
-        if (githubWhisperEl) githubWhisperEl.classList.remove('visible');
-        if (githubStarBtnEl) githubStarBtnEl.classList.remove('gh-nudge-active');
-        if (markPermanent) {
-          ghNudgeState.donePermanently = true;
-          try { localStorage.setItem(GH_STAR_STORAGE_KEY, '1'); } catch (_) {}
-        }
-      }
-
-      function triggerGithubGentleNudge() {
-        if (ghNudgeState.shownThisSession || ghNudgeState.donePermanently || !githubWhisperEl) return;
-        ghNudgeState.shownThisSession = true;
-        positionGithubWhisper();
-        githubWhisperEl.classList.add('visible');
-        if (githubStarBtnEl) githubStarBtnEl.classList.add('gh-nudge-active');
-        SoundEngine.playCarolStep();
-        ghNudgeState.autoHideTimer = setTimeout(() => {
-          dismissGithubWhisper(false);
-        }, 9600);
-      }
-
-      function celebrateGithubStar() {
-        wakeUI();
-        dismissGithubWhisper(true);
-        if (githubStarBtnEl) {
-          githubStarBtnEl.classList.add('is-starred', 'jelly-pop');
-          setTimeout(() => githubStarBtnEl.classList.remove('jelly-pop'), 560);
-        }
-        SoundEngine.unlockAndEnable();
-        SoundEngine.playFoley('reveal');
-        setTimeout(() => SoundEngine.playCarolStep(), 130);
-        spawnStardustBurst(new THREE.Vector3(0, 4.4, 0.2), 20, false);
-        pulseAura();
-        if (typeof confetti === 'function') {
-          confetti({ particleCount: 28, spread: 58, origin: { x: 0.88, y: 0.12 }, colors: ['#f5e7cb', '#e6cfa3', '#8cb5a6'] });
-        }
-      }
-
-      if (githubStarBtnEl) {
-        githubStarBtnEl.addEventListener('click', celebrateGithubStar);
-      }
-      if (githubWhisperLinkEl) {
-        githubWhisperLinkEl.addEventListener('click', celebrateGithubStar);
-      }
-      if (githubWhisperCloseEl) {
-        githubWhisperCloseEl.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          SoundEngine.unlockAndEnable();
-          SoundEngine.playFoley('click');
-          dismissGithubWhisper(true);
-        });
-      }
-      window.addEventListener('resize', () => {
-        if (githubWhisperEl && githubWhisperEl.classList.contains('visible')) positionGithubWhisper();
-      });
-
       // Subtle Awwwards Magnetic Pull on Top-Right Glass Orbs (Desktop Fine Pointer)
       if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
         document.querySelectorAll('#topRightIcons .glass-glyph-btn').forEach((btn) => {
@@ -8718,20 +8044,6 @@
       }
 
       function updateIntroAndBlessingStage(dt, elapsed) {
-        // 0. 30-Second Active Exploration Timer for Gentle GitHub Star Whisper
-        if (introCeremony.phase === 'tree' && !ghNudgeState.shownThisSession && !ghNudgeState.donePermanently) {
-          if (document.visibilityState !== 'hidden') {
-            ghNudgeState.activeSeconds += dt;
-            if (ghNudgeState.activeSeconds >= ghNudgeState.thresholdSeconds) {
-              const anyModalOpen =
-                document.getElementById('atelierDrawer').classList.contains('open') ||
-                document.getElementById('cardStudioModal').classList.contains('open') ||
-                document.getElementById('cardViewerModal').classList.contains('open') ||
-                document.getElementById('postcardModal').classList.contains('open');
-              if (!anyModalOpen) triggerGithubGentleNudge();
-            }
-          }
-        }
 
         // 1. Chapter I Cameo Mochi Frog Live Render + 60fps Spring Card Tilt & Foil Sheen
         if (cardCameoCtx && (!introCardCurtainEl || !introCardCurtainEl.classList.contains('hidden'))) {
